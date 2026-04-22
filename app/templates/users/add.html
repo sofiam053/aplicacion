@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo_pagina %}Crear Cuenta{% endblock %}
+{% block content %}
+<form method="post" action="{{ url_for('user.add') }}" class="needs-validation" novalidate>
+  <div class="mb-3">
+    <label class="form-label">Nombre de usuario</label>
+    <input type="text" name="nombre" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input type="email" name="email" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Contraseña</label>
+    <input type="password" name="passwordUser" id="pwd" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Confirmar contraseña</label>
+    <input type="password" name="confirmPassword" id="pwd2" class="form-control" required>
+  </div>
+  <div class="d-grid gap-2 d-md-flex">
+    <button type="submit" class="btn btn-primary"><i class="bi bi-person-check"></i> Crear Cuenta</button>
+    <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>
+<script>
+document.querySelector('form').addEventListener('submit', function(e) {
+  if (document.getElementById('pwd').value !== document.getElementById('pwd2').value) {
+    document.getElementById('pwd2').setCustomValidity('Las contraseñas no coinciden');
+    this.classList.add('was-validated'); e.preventDefault();
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo_pagina %}Publicaciones{% endblock %}
+{% block content %}
+<a href="{{ url_for('publicacion.add') }}" class="btn btn-primary mb-3"><i class="bi bi-file-earmark-plus"></i> Nueva Publicación</a>
+<table class="table table-hover">
+  <thead class="table-dark"><tr><th>ID</th><th>Título</th><th>Autor</th><th>Etiquetas</th><th>Acciones</th></tr></thead>
+  <tbody>
+    {% for p in data %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.titulo }}</td>
+      <td>{{ p.usuario.nombre }}</td>
+      <td>{% for e in p.etiquetas %}<span class="badge bg-secondary me-1">{{ e.nombre }}</span>{% endfor %}</td>
+      <td>
+        <a href="{{ url_for('publicacion.detail', id=p.id) }}" class="btn btn-sm btn-info"><i class="bi bi-eye"></i></a>
+        <a href="{{ url_for('publicacion.edit', id=p.id) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+        <a href="{{ url_for('publicacion.delete', id=p.id) }}" class="btn btn-sm btn-danger"
+           onclick="return confirm('¿Eliminar?')"><i class="bi bi-trash"></i></a>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="text-center text-muted">No hay publicaciones.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

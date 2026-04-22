@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo_pagina %}Editar Perfil{% endblock %}
+{% block content %}
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Usuario</label>
+    <input type="text" class="form-control" value="{{ perfil.usuario.nombre }}" disabled>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Bio</label>
+    <textarea name="bio" class="form-control" rows="4">{{ perfil.bio or '' }}</textarea>
+  </div>
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('perfil.index') }}" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

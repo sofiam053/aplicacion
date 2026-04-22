@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo_pagina %}Perfiles{% endblock %}
+{% block content %}
+<table class="table table-hover">
+  <thead class="table-dark"><tr><th>ID</th><th>Usuario</th><th>Bio</th><th>Acciones</th></tr></thead>
+  <tbody>
+    {% for p in data %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.usuario.nombre }}</td>
+      <td>{{ p.bio or '—' }}</td>
+      <td><a href="{{ url_for('perfil.edit', id=p.id) }}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="text-center text-muted">No hay perfiles.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
